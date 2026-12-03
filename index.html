@@ -276,7 +276,7 @@ track.notes.map(n=>({p:n.midi,t:n.time,d:n.duration}))
 await audioStart();
 $("status").textContent="Preparing audio...";
 const decoded=await audio.decodeAudioData(data);
-const length=Math.min(decoded.duration,60);
+const length=decoded.duration;
 const offline=new OfflineAudioContext(
 1,Math.ceil(length*22050),22050
 );
